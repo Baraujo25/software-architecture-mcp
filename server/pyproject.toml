@@ -1,0 +1,21 @@
+[project]
+name = "software-architecture-mcp"
+version = "0.1.0"
+description = "MCP server that serves the software architecture guide as Skills (SKILL.md + references)"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.27.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+software-architecture-mcp = "server:main"
+
+[tool.setuptools]
+py-modules = ["server", "skills"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
